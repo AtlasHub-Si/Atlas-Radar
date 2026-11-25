@@ -1,3 +1,13 @@
+# AtlasRadar — Research & Intelligence
+
+**Portfolio status:** Supporting research.
+
+Monitor relevant technology and ecosystem developments, providing sourced research for AtlasCortex and portfolio decisions. Distinguish verified information from hypotheses; no duplicate operational system.
+
+> Existing engineering reference below is retained for provenance. The [AtlasHub institutional profile](https://github.com/AtlasHub-Si) defines current product scope; earlier plans are not new execution authorizations.
+
+---
+
 # AtlasRadar // AtlasNews Live (MVP v0.2)
 
 Plataforma proprietária (**Clean Room · Atlas-SI**) de inteligência global 24h, sala de situação ao vivo para a **AtlasNews** e servidor **MCP** nativo para o **Hermes-Agent / Atlas-Harness**.
@@ -48,3 +58,7 @@ git pull
 
 ## Comunidade & Ecossistema
 Desenvolvido por **AtlasHub.SI** · Comunidade oficial: **[Club.Atlas-SI.com](https://Club.Atlas-SI.com)**
+
+
+---
+[AtlasHub.SI](https://atlashub.si) · London · Lisbon · Goiânia
