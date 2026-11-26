@@ -25,13 +25,12 @@
       feedLangTitle: "IDIOMA DAS FONTES",
       windowTitle: "JANELA TEMPORAL",
       sensorsTitle: "SENSORES ATIVOS",
-      harnessNote: "Conectado via <code>POST /mcp</code> ao <strong>Hermes-Agent</strong> e pronto para exportar ao <strong>Atlas-Cortex</strong>.",
+      harnessNote: "Acompanhe análises diárias, formações gratuitas e debates de IA em <a href='https://club.atlashub.si' target='_blank' rel='noopener' style='color:#00d4ff;font-weight:700;'>club.atlashub.si</a>.",
       tabFeed: "FEED",
       tabModels: "MODELOS",
       tabTerms: "TERMOS",
-      btnCortex: "Salvar no Atlas-Cortex (.md)",
-      btnPauta: "Copiar Pauta AtlasNews",
-      btnHermes: "Comando Hermes",
+      btnPauta: "Copiar Resumo AtlasNews",
+      btnClub: "Debater no AtlasClub",
       btnOpen: "Abrir Fonte",
       hudGlobe: "ATLASNEWS LIVE · GLOBO 3D NOTURNO",
       hudGlobeHint: "Arraste para girar · Scroll para zoom · Clique num sinal",
@@ -57,13 +56,12 @@
       feedLangTitle: "IDIOMA DAS FONTES",
       windowTitle: "JANELA TEMPORAL",
       sensorsTitle: "SENSORES ATIVOS",
-      harnessNote: "Ligado via <code>POST /mcp</code> ao <strong>Hermes-Agent</strong> e pronto a exportar para o <strong>Atlas-Cortex</strong>.",
+      harnessNote: "Acompanha análises diárias, formações gratuitas e debates de IA em <a href='https://club.atlashub.si' target='_blank' rel='noopener' style='color:#00d4ff;font-weight:700;'>club.atlashub.si</a>.",
       tabFeed: "DIRETO",
       tabModels: "MODELOS",
       tabTerms: "TERMOS",
-      btnCortex: "Guardar no Atlas-Cortex (.md)",
-      btnPauta: "Copiar Pauta AtlasNews",
-      btnHermes: "Comando Hermes",
+      btnPauta: "Copiar Resumo AtlasNews",
+      btnClub: "Debater no AtlasClub",
       btnOpen: "Abrir Fonte",
       hudGlobe: "ATLASNEWS LIVE · GLOBO 3D NOTURNO",
       hudGlobeHint: "Arrasta para rodar · Roda do rato para zoom · Clica num sinal",
@@ -89,13 +87,12 @@
       feedLangTitle: "LANGUE DES SOURCES",
       windowTitle: "FENÊTRE TEMPORELLE",
       sensorsTitle: "CAPTEURS ACTIFS",
-      harnessNote: "Connecté via <code>POST /mcp</code> à <strong>Hermes-Agent</strong> et prêt à exporter vers <strong>Atlas-Cortex</strong>.",
+      harnessNote: "Suivez les analyses quotidiennes, formations gratuites et échanges IA sur <a href='https://club.atlashub.si' target='_blank' rel='noopener' style='color:#00d4ff;font-weight:700;'>club.atlashub.si</a>.",
       tabFeed: "FLUX",
       tabModels: "MODÈLES",
       tabTerms: "TERMES",
-      btnCortex: "Sauver dans Atlas-Cortex (.md)",
-      btnPauta: "Copier Sujet AtlasNews",
-      btnHermes: "Commande Hermes",
+      btnPauta: "Copier Résumé AtlasNews",
+      btnClub: "Débattre sur AtlasClub",
       btnOpen: "Ouvrir la Source",
       hudGlobe: "ATLASNEWS LIVE · GLOBE 3D NOCTURNE",
       hudGlobeHint: "Glissez pour tourner · Molette pour zoomer · Cliquez sur un signal",
@@ -121,13 +118,12 @@
       feedLangTitle: "SOURCE LANGUAGE",
       windowTitle: "TIME WINDOW",
       sensorsTitle: "ACTIVE SENSORS",
-      harnessNote: "Connected via <code>POST /mcp</code> to <strong>Hermes-Agent</strong> and ready to export to <strong>Atlas-Cortex</strong>.",
+      harnessNote: "Follow daily AI briefings, free courses & community discussions at <a href='https://club.atlashub.si' target='_blank' rel='noopener' style='color:#00d4ff;font-weight:700;'>club.atlashub.si</a>.",
       tabFeed: "FEED",
       tabModels: "MODELS",
       tabTerms: "TERMS",
-      btnCortex: "Save to Atlas-Cortex (.md)",
-      btnPauta: "Copy AtlasNews Brief",
-      btnHermes: "Hermes Command",
+      btnPauta: "Copy AtlasNews Summary",
+      btnClub: "Discuss on AtlasClub",
       btnOpen: "Open Source",
       hudGlobe: "ATLASNEWS LIVE · NIGHT 3D GLOBE",
       hudGlobeHint: "Drag to rotate · Scroll to zoom · Click any signal",
@@ -857,36 +853,24 @@
     renderFeed();
   });
 
-  document.getElementById("btn-export-cortex").addEventListener("click", async () => {
-    if (!state.selected) return;
-    const res = await fetch("/api/export-cortex", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: state.selected.id }),
-    });
-    const out = await res.json();
-    if (out.status === "exported") showToast(`🌌 Atlas-Cortex: ${out.file}`);
-  });
-
   document.getElementById("btn-copy-pauta").addEventListener("click", () => {
     if (!state.selected) return;
     const s = state.selected;
-    const text = `[PAUTA ATLASNEWS · ${s.category.toUpperCase()}]\nTítulo: ${s.title}\nFonte: ${s.source} (${s.url})\nResumo: ${s.summary}\nScore: ${s.heat_score}/99\nDestino: AtlasNews / AtlasClub (club.atlashub.si)`;
-    navigator.clipboard.writeText(text).then(() => showToast("🎬 Pauta AtlasNews copiada!"));
-  });
-
-  document.getElementById("btn-copy-hermes").addEventListener("click", () => {
-    if (!state.selected) return;
-    const s = state.selected;
-    const cmd = `Hermes, analise esta tendência do AtlasRadar (ID ${s.id} - "${s.title}" | ${s.url}), cruze com o Atlas-Cortex e crie um plano de conteúdo para o AtlasClub.`;
-    navigator.clipboard.writeText(cmd).then(() => showToast("🤖 Comando copiado para Hermes-Agent / AtlasVoice!"));
+    const text = `[ATLASNEWS LIVE · ${s.category.toUpperCase()}]\nTítulo: ${s.title}\nFonte: ${s.source} (${s.url})\nResumo: ${s.summary}\nScore: ${s.heat_score}/99\nComunidade: https://club.atlashub.si`;
+    navigator.clipboard.writeText(text).then(() => showToast("🎬 Resumo AtlasNews copiado!"));
   });
 
   // Boot after defer script loads
   window.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("studio") === "1" || params.get("broadcast") === "1") {
+      state.studio = true;
+      document.getElementById("main-layout").classList.add("studio-mode");
+      document.getElementById("btn-studio").classList.add("studio-on");
+    }
     resizeStage();
     initGlobe();
-    switchMode("globe");
+    switchMode(params.get("mode") || "globe");
     applyI18n();
     loadData(false);
     animate();
